@@ -137,7 +137,7 @@ jobs:
     steps:
       - name: Install Syft
         id: syft
-        uses: anchore/sbom-action/download-syft@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
 
       # One SBOM per platform. Given a multi-platform index, Syft reads only
       # the linux/amd64 image, so each platform manifest gets its own scan.
