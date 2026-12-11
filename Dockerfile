@@ -5,7 +5,7 @@
 
 # Builder: has pip and a shell. Nothing from this stage ships except the
 # installed packages.
-FROM cgr.dev/chainguard/python:latest-dev@sha256:e2736acdf97f2b1cb59545f4f26317b18a953e90e59fa4c212a782315b248111 AS builder
+FROM cgr.dev/chainguard/python:latest-dev@sha256:31e048dfefad236c903030b3027879d53e8ebd8eea07fd0cf8dd259c680cf8bc AS builder
 
 WORKDIR /app
 
@@ -31,7 +31,7 @@ RUN PYTHONPATH=/app/packages PYTHONDONTWRITEBYTECODE=1 \
     python -m unittest discover --start-directory tests --top-level-directory . --verbose
 
 # Runtime: no shell, no package manager, and a non-root user by default.
-FROM cgr.dev/chainguard/python:latest@sha256:f33049a06b10d6bd729e08a181094774ca5e9c7b0cf1bbe674aa977cd5258daa
+FROM cgr.dev/chainguard/python:latest@sha256:1b04591af5f86d2919b4b065c74d34ad17f95d2fbc1d427a00d3716a9b2c1741
 
 WORKDIR /app
 
